@@ -1,6 +1,6 @@
 # Discourse's own web-only image: their launcher build of samples/web_only.yml (nginx, unicorn and
 # sidekiq in one container, Postgres and Redis outside). The ESR line gets security fixes only.
-FROM discourse/discourse:2026.7.4 AS discourse
+FROM discourse/discourse:2026.7.7 AS discourse
 
 # First boot only, after migrations: create the admin from DISCOURSE_ADMIN_EMAIL and
 # DISCOURSE_ADMIN_PASSWORD, so no email round-trip is needed to get in (Railway only allows
@@ -27,7 +27,7 @@ COPY --from=discourse / /
 # to stay near 1 GB. Every boot migrates the database and
 # precompiles assets (about a minute), so bumping the tag is the whole upgrade.
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-    RUBY_VERSION=4.0.9 PG_MAJOR=18 PG_MAJOR_OLD=15 RUBY_ALLOCATOR=/usr/lib/libjemalloc.so \
+    RUBY_VERSION=4.0.10 PG_MAJOR=18 PG_MAJOR_OLD=15 RUBY_ALLOCATOR=/usr/lib/libjemalloc.so \
     LEFTHOOK=0 DEBIAN_RELEASE=trixie LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en_US.UTF-8 \
     RAILS_ENV=production CREATE_DB_ON_BOOT=1 DISABLE_LETSENCRYPT=1 MIGRATE_ON_BOOT=1 \
     PRECOMPILE_ON_BOOT=1 RUBY_GC_HEAP_GROWTH_MAX_SLOTS=40000 RUBY_GC_HEAP_INIT_SLOTS=400000 \
