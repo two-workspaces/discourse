@@ -1,6 +1,6 @@
 # Discourse's own web-only image: their launcher build of samples/web_only.yml (nginx, unicorn and
 # sidekiq in one container, Postgres and Redis outside). The ESR line gets security fixes only.
-FROM discourse/discourse:2026.7.7 AS discourse
+FROM discourse/discourse:2026.7.7@sha256:3844d2627c628ff2bc3d4e7f9837ee487de2f4f79cce8561835f693cc1d78ea7 AS discourse
 
 # First boot only, after migrations: create the admin from DISCOURSE_ADMIN_EMAIL and
 # DISCOURSE_ADMIN_PASSWORD, so no email round-trip is needed to get in (Railway only allows
