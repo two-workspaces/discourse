@@ -11,7 +11,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/discourse:dff66c9"
+        "image": "ghcr.io/two-workspaces/discourse:272972b"
       },
       "variables": {
         "PORT": {
